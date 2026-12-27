@@ -2,18 +2,42 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/src/assets/picture.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b0b0d" />
+    <meta
+      name="description"
+      content="Pixato is a modern way to discover and download millions of free, high-quality stock photos. Search by keyword, filter by colour and orientation, save favorites and download in the size you need."
+    />
+    <meta property="og:title" content="Pixato — Find the perfect free stock photo" />
+    <meta
+      property="og:description"
+      content="Search millions of free, high-quality photos for your projects. Powered by Pixabay."
+    />
+    <meta property="og:type" content="website" />
+    <title>Pixato — Free stock photos &amp; images</title>
+    <script>
+      // Apply the saved theme before first paint to avoid a flash of the wrong theme.
+      (function () {
+        try {
+          var stored = localStorage.getItem("pixato:theme");
+          var dark = stored
+            ? stored === "dark"
+            : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          if (dark) document.documentElement.classList.add("dark");
+          document.documentElement.style.colorScheme = dark ? "dark" : "light";
+        } catch (e) {}
+      })();
+    </script>
     <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-D0VLCDF7W0"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-D0VLCDF7W0"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
 
-  gtag('config', 'G-D0VLCDF7W0');
-</script>
-    <title>Pixato</title>
+      gtag('config', 'G-D0VLCDF7W0');
+    </script>
   </head>
   <body>
     <div id="root"></div>
